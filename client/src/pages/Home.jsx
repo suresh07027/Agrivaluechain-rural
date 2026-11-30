@@ -132,114 +132,94 @@ export default function Home() {
   return (
     <div className="page active" id="page-home">
       <div className="home-intro-stakeholders">
-
-        {/* Common heading + quote */}
         <div className="his-head">
-          <h2 className="avc-intro-title">
-            <svg className="avc-intro-leaf" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M26.5 5.5C15 5.5 7 9.5 7 18.5c0 4 2.8 7 6.8 7 8.7 0 12.7-8.5 12.7-20Z" />
-              <path d="M5 27c4.5-7 9.5-11.5 17-16" />
-            </svg>
-            <span className="avc-intro-heading-text">
-              <span className="avc-intro-heading-accent">Agrivaluechain</span>
-            </span>
-          </h2>
           <p className="his-quote">
             &ldquo;Connecting stakeholders. Strengthening value chains. Creating sustainable impact.&rdquo;
           </p>
         </div>
 
-        {/* Left: intro  |  Right: stakeholders */}
-        <div className="his-grid">
-          <section className="avc-intro" id="agrivaluechain-intro">
-            <div className="avc-intro-body">
-              <div className="avc-intro-kicker">
-                <span>About Us</span>
-              </div>
-              <p>
-                Agri Value Chain Services takes a holistic, end-to-end approach to agricultural value chains. As <strong>Agrivaluechain Integrators</strong>,
-                we work collaboratively with farmers, traders, processors, retailers, supermarkets,
-                government institutions, financial institutions, logistics providers and technology partners —
-                to develop sustainable, efficient and commercially viable value chains.
-              </p>
-              <p>
-                We work across the entire agricultural value chain — from post-harvest management and processing
-                to cold-chain logistics, market access and finance — to create efficient, sustainable and
-                commercially viable value chains.
-              </p>
-              <div className="avc-intro-divider" aria-hidden="true">
-                <span />
-                <svg viewBox="0 0 32 32" fill="none">
-                  <path d="M26.5 5.5C15 5.5 7 9.5 7 18.5c0 4 2.8 7 6.8 7 8.7 0 12.7-8.5 12.7-20Z" />
-                  <path d="M5 27c4.5-7 9.5-11.5 17-16" />
-                </svg>
-                <span />
-              </div>
+        <section className="avc-intro avc-about-full" id="agrivaluechain-intro">
+          <div className="avc-intro-body">
+            <div className="avc-intro-kicker">
+              <span>About Us</span>
             </div>
-          </section>
-
-          <Stakeholders embedded />
-        </div>
-      </div>
-
-      <AvcImpact />
-
-      <section className="home-scope" id="project-scope">
-        <div className="wrap">
-          <ProjectScope />
-        </div>
-      </section>
-
-      <div className="hero-intro-wrap" id="intro">
-        <div className="hero-bg"></div>
-
-        <section className="hero">
-          <div className="wrap showcase-wrap">
-            <div className="showcase-top">
-              <div className="showcase-title-group">
-                <div className="showcase-eyebrow-row">
-                  <span className="showcase-leaf">{icons.sprout}</span>
-                  <h1 className="showcase-heading">{heroShowcase.titleLine}</h1>
-                </div>
-              </div>
-
-              <div className="audience-badge">
-                {heroShowcase.audiences.map((label) => (
-                  <div className="audience-item" key={label}>
-                    <span>{icons[audienceIcon[label]]}</span>
-                    <span>{label}</span>
-                  </div>
-                ))}
-              </div>
+            <p>
+              Agri Value Chain Services takes a holistic, end-to-end approach to agricultural value chains. As <strong>Agrivaluechain Integrators</strong>,
+              we work collaboratively with farmers, traders, processors, retailers, supermarkets,
+              government institutions, financial institutions, logistics providers and technology partners —
+              to develop sustainable, efficient and commercially viable value chains.
+            </p>
+            <p>
+              We work across the entire agricultural value chain — from post-harvest management and processing
+              to cold-chain logistics, market access and finance — to create efficient, sustainable and
+              commercially viable value chains.
+            </p>
+            <div className="avc-intro-divider" aria-hidden="true">
+              <span />
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M26.5 5.5C15 5.5 7 9.5 7 18.5c0 4 2.8 7 6.8 7 8.7 0 12.7-8.5 12.7-20Z" />
+                <path d="M5 27c4.5-7 9.5-11.5 17-16" />
+              </svg>
+              <span />
             </div>
+          </div>
+        </section>
 
-            <div className="showcase-goal">
-              <div className="feature-icon">{icons[heroShowcase.features[heroShowcase.features.length - 1].icon]}</div>
-              <div className="feature-text">
-                <span className="goal-label">Our goal</span>
-                {renderBold(heroShowcase.features[heroShowcase.features.length - 1].text)}
-              </div>
-            </div>
-
-            <div className="showcase-body">
-              <div className="feature-panel">
-                {heroShowcase.features.slice(0, 4).map((f, i) => (
-                  <div className="feature-row" key={i}>
-                    <div className="feature-icon">{icons[f.icon]}</div>
-                    <div className="feature-text">
-                      {renderBold(f.text)}
+        <div className="his-grid his-rural-grid">
+          <div className="hero-intro-wrap" id="intro">
+            <div className="hero-bg"></div>
+            <section className="hero">
+              <div className="wrap showcase-wrap">
+                <div className="showcase-top">
+                  <div className="showcase-title-group">
+                    <div className="showcase-eyebrow-row">
+                      <span className="showcase-leaf">{icons.sprout}</span>
+                      <h1 className="showcase-heading">{heroShowcase.titleLine}</h1>
                     </div>
                   </div>
-                ))}
-              </div>
 
+                  <div className="audience-badge">
+                    {heroShowcase.audiences.map((label) => (
+                      <div className="audience-item" key={label}>
+                        <span>{icons[audienceIcon[label]]}</span>
+                        <span>{label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="showcase-goal">
+                  <div className="feature-icon">{icons[heroShowcase.features[heroShowcase.features.length - 1].icon]}</div>
+                  <div className="feature-text">
+                    <span className="goal-label">Our goal</span>
+                    {renderBold(heroShowcase.features[heroShowcase.features.length - 1].text)}
+                  </div>
+                </div>
+
+                <div className="showcase-body">
+                  <div className="feature-panel">
+                    {heroShowcase.features.slice(0, 4).map((f, i) => (
+                      <div className="feature-row" key={i}>
+                        <div className="feature-icon">{icons[f.icon]}</div>
+                        <div className="feature-text">
+                          {renderBold(f.text)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div className="rural-stakeholder-column">
+            <Stakeholders embedded />
+            <div className="hero-showcase-image">
               <div className="feature-photo">
                 <img src={showcasePhotos[heroShowcase.photo]} alt={heroShowcase.photoAlt} />
               </div>
             </div>
-
           </div>
-        </section>
+        </div>
       </div>
 
       <section className="options">
@@ -255,6 +235,14 @@ export default function Home() {
               return <OptionCard option={opt} photo={optionPhotos[opt.id]} key={opt.id} />;
               })}
           </div>
+        </div>
+      </section>
+
+      <AvcImpact />
+
+      <section className="home-scope" id="project-scope">
+        <div className="wrap">
+          <ProjectScope />
         </div>
       </section>
 

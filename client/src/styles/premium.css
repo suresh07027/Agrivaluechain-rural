@@ -1145,3 +1145,194 @@ html body #root #page-home .his-grid .avc-intro-divider span{
   color:#0b2924;
   transform:translateX(-50%) translateY(-2px);
 }
+
+/* Homepage order: quote, About Us, then rural points and stakeholders.
+   The showcase image sits beneath Stakeholders and beside the rural points. */
+#root #page-home .home-intro-stakeholders{
+  display:block;
+  max-width:1400px;
+}
+#root #page-home .his-head{
+  margin-bottom:clamp(24px,3vw,44px);
+}
+#root #page-home .avc-about-full{
+  width:100%;
+  max-width:none;
+  margin:0 0 clamp(36px,5vw,68px);
+  padding:0;
+}
+#root #page-home .avc-about-full .avc-intro-body{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:clamp(18px,2vw,32px) clamp(18px,3vw,44px);
+  text-align:left;
+}
+#root #page-home .avc-about-full .avc-intro-kicker{
+  margin-bottom:14px;
+  text-align:left;
+}
+#root #page-home .avc-about-full p{
+  max-width:none;
+  margin-inline:0;
+  text-align:justify;
+  text-align-last:left;
+  text-justify:inter-word;
+  text-wrap:pretty;
+}
+#root #page-home .his-rural-grid{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  align-items:start;
+  column-gap:clamp(24px,3vw,48px);
+}
+#root #page-home .rural-stakeholder-column{
+  display:flex;
+  flex-direction:column;
+  align-self:stretch;
+  min-width:0;
+}
+#root #page-home .his-rural-grid .hero-intro-wrap{
+  min-width:0;
+}
+#root #page-home .his-rural-grid .hero{
+  padding:0;
+}
+#root #page-home .his-rural-grid .showcase-wrap{
+  width:100%;
+  max-width:none;
+  padding:0;
+}
+#root #page-home .his-rural-grid .showcase-top,
+#root #page-home .his-rural-grid .showcase-body{
+  display:block;
+}
+#root #page-home .his-rural-grid .audience-badge{
+  margin-top:18px;
+  width:100%;
+  box-sizing:border-box;
+}
+#root #page-home .his-rural-grid .showcase-goal{
+  margin:20px 0;
+}
+#root #page-home .hero-showcase-image .feature-photo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  aspect-ratio:auto;
+  margin:0;
+  border:0;
+  border-radius:inherit;
+  box-shadow:none;
+  overflow:hidden;
+}
+#root #page-home .his-rural-grid .feature-panel{
+  padding:12px clamp(18px,2.4vw,32px);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:20px;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(8,32,27,.56));
+  box-shadow:0 22px 48px -30px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(16px) saturate(1.25);
+          backdrop-filter:blur(16px) saturate(1.25);
+}
+#root #page-home .avc-about-full .avc-intro-body{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+          backdrop-filter:none;
+}
+#root #page-home .avc-about-full .avc-intro-body::before{
+  content:"";
+  position:absolute;
+  inset:-12% -6%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 22% 38%,rgba(3,28,18,.96) 0 22%,rgba(8,78,40,.91) 46%,transparent 78%),
+    radial-gradient(ellipse at 70% 62%,rgba(10,91,43,.78) 0 18%,rgba(116,166,57,.48) 45%,transparent 76%),
+    radial-gradient(ellipse at 47% 12%,rgba(32,138,70,.62) 0 12%,transparent 62%);
+  clip-path:polygon(4% 16%,12% 8%,22% 12%,31% 5%,43% 11%,55% 7%,68% 13%,81% 5%,96% 14%,91% 29%,98% 42%,92% 57%,97% 72%,87% 86%,75% 82%,63% 95%,50% 87%,37% 96%,25% 87%,13% 93%,8% 79%,2% 67%,9% 53%,2% 40%,9% 26%);
+  filter:blur(3px) drop-shadow(0 10px 20px rgba(0,0,0,.28));
+}
+#root #page-home .avc-about-full .avc-intro-body::after{
+  content:"";
+  position:absolute;
+  inset:-12% -6%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 7% 21%,rgba(142,210,111,.95) 0 1.4px,transparent 2.8px),
+    radial-gradient(circle at 15% 78%,rgba(15,107,53,.9) 0 2px,transparent 3.8px),
+    radial-gradient(circle at 27% 9%,rgba(194,224,112,.88) 0 1px,transparent 2.6px),
+    radial-gradient(circle at 37% 91%,rgba(50,162,81,.9) 0 1.8px,transparent 3.6px),
+    radial-gradient(circle at 49% 5%,rgba(157,210,96,.86) 0 1.4px,transparent 3px),
+    radial-gradient(circle at 61% 94%,rgba(8,89,41,.9) 0 2px,transparent 4px),
+    radial-gradient(circle at 73% 10%,rgba(198,220,106,.9) 0 1.3px,transparent 3px),
+    radial-gradient(circle at 84% 85%,rgba(31,143,66,.9) 0 1.8px,transparent 3.8px),
+    radial-gradient(circle at 95% 29%,rgba(147,204,95,.9) 0 1.4px,transparent 3px),
+    radial-gradient(circle at 3% 57%,rgba(14,101,49,.92) 0 1.7px,transparent 3.5px),
+    radial-gradient(circle at 90% 62%,rgba(186,221,112,.8) 0 1px,transparent 2.7px);
+  opacity:.8;
+  mix-blend-mode:screen;
+}
+#root #page-home .avc-about-full .avc-intro-body > *{
+  position:relative;
+  z-index:1;
+}
+#root #page-home .hero-showcase-image{
+  position:relative;
+  flex:1 1 0;
+  width:100%;
+  max-width:none;
+  min-height:280px;
+  margin:clamp(20px,2.5vw,34px) auto 0;
+  padding:0;
+  box-sizing:border-box;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:28px;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(39,224,139,.2),transparent 44%),
+    linear-gradient(135deg,rgba(255,255,255,.16),rgba(7,36,29,.42));
+  box-shadow:0 28px 72px -34px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);
+          backdrop-filter:blur(18px) saturate(1.3);
+}
+#root #page-home .hero-showcase-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 42%,rgba(39,224,139,.08));
+  pointer-events:none;
+}
+#root #page-home .hero-showcase-image .feature-photo img{
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+@media (max-width:1000px){
+  #root #page-home .his-rural-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #root #page-home .his-rural-grid .hero-intro-wrap{
+    margin-bottom:32px;
+  }
+}
+@media (max-width:640px){
+  #root #page-home .hero-showcase-image{
+    border-radius:20px;
+    min-height:230px;
+  }
+}
