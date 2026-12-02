@@ -489,8 +489,18 @@
   gap:6px;
   padding-bottom:10px;
   margin-bottom:10px;
-  font-size:clamp(2.1rem,4.4vw,3.4rem);
-  line-height:1.05;
+  font-family:'Bodoni Moda',serif !important;
+  font-size:clamp(3rem,7vw,5.6rem) !important;
+  font-weight:700 !important;
+  letter-spacing:-.055em !important;
+  line-height:1 !important;
+  color:#fff7dd;
+  background:linear-gradient(105deg,#fff8e6 8%,#d8edb1 52%,#ffd166 96%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+  filter:drop-shadow(0 10px 24px rgba(2,20,14,.34));
 }
 #root #page-home .his-head p.his-quote{
   margin:0 auto;
@@ -1263,47 +1273,34 @@ html body #root #page-home .his-grid .avc-intro-divider span{
 #root #page-home .avc-about-full .avc-intro-body{
   position:relative;
   isolation:isolate;
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  background:none;
-  box-shadow:none;
-  -webkit-backdrop-filter:none;
-          backdrop-filter:none;
+  overflow:hidden;
+  border:1px solid rgba(239,249,226,.34);
+  border-radius:26px;
+  background:linear-gradient(125deg,rgba(239,249,226,.14),rgba(13,61,48,.5) 42%,rgba(8,36,32,.4));
+  box-shadow:0 28px 72px -36px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(20px) saturate(1.35);
+          backdrop-filter:blur(20px) saturate(1.35);
 }
 #root #page-home .avc-about-full .avc-intro-body::before{
   content:"";
   position:absolute;
-  inset:-12% -6%;
+  inset:0;
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(ellipse at 22% 38%,rgba(3,28,18,.96) 0 22%,rgba(8,78,40,.91) 46%,transparent 78%),
-    radial-gradient(ellipse at 70% 62%,rgba(10,91,43,.78) 0 18%,rgba(116,166,57,.48) 45%,transparent 76%),
-    radial-gradient(ellipse at 47% 12%,rgba(32,138,70,.62) 0 12%,transparent 62%);
-  clip-path:polygon(4% 16%,12% 8%,22% 12%,31% 5%,43% 11%,55% 7%,68% 13%,81% 5%,96% 14%,91% 29%,98% 42%,92% 57%,97% 72%,87% 86%,75% 82%,63% 95%,50% 87%,37% 96%,25% 87%,13% 93%,8% 79%,2% 67%,9% 53%,2% 40%,9% 26%);
-  filter:blur(3px) drop-shadow(0 10px 20px rgba(0,0,0,.28));
+    radial-gradient(ellipse at 8% 0%,rgba(255,209,102,.15),transparent 38%),
+    radial-gradient(ellipse at 100% 100%,rgba(39,224,139,.17),transparent 43%),
+    linear-gradient(120deg,rgba(255,255,255,.1),transparent 50%);
 }
 #root #page-home .avc-about-full .avc-intro-body::after{
   content:"";
   position:absolute;
-  inset:-12% -6%;
+  inset:1px;
   z-index:0;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:inherit;
+  background:linear-gradient(115deg,rgba(255,255,255,.035),transparent 42%);
   pointer-events:none;
-  background:
-    radial-gradient(circle at 7% 21%,rgba(142,210,111,.95) 0 1.4px,transparent 2.8px),
-    radial-gradient(circle at 15% 78%,rgba(15,107,53,.9) 0 2px,transparent 3.8px),
-    radial-gradient(circle at 27% 9%,rgba(194,224,112,.88) 0 1px,transparent 2.6px),
-    radial-gradient(circle at 37% 91%,rgba(50,162,81,.9) 0 1.8px,transparent 3.6px),
-    radial-gradient(circle at 49% 5%,rgba(157,210,96,.86) 0 1.4px,transparent 3px),
-    radial-gradient(circle at 61% 94%,rgba(8,89,41,.9) 0 2px,transparent 4px),
-    radial-gradient(circle at 73% 10%,rgba(198,220,106,.9) 0 1.3px,transparent 3px),
-    radial-gradient(circle at 84% 85%,rgba(31,143,66,.9) 0 1.8px,transparent 3.8px),
-    radial-gradient(circle at 95% 29%,rgba(147,204,95,.9) 0 1.4px,transparent 3px),
-    radial-gradient(circle at 3% 57%,rgba(14,101,49,.92) 0 1.7px,transparent 3.5px),
-    radial-gradient(circle at 90% 62%,rgba(186,221,112,.8) 0 1px,transparent 2.7px);
-  opacity:.8;
-  mix-blend-mode:screen;
 }
 #root #page-home .avc-about-full .avc-intro-body > *{
   position:relative;
@@ -1359,4 +1356,319 @@ html body #root #page-home .his-grid .avc-intro-divider span{
     border-radius:20px;
     min-height:230px;
   }
+}
+
+/* ==========================================================================
+   HOME — two-card showcase
+     left : Sustainable Rural Livelihood Development (story + photo + points)
+     right: Agrivaluechain Services as Integrators (diagram + statement)
+
+   Imported ONLY by pages/Home.jsx. Every selector is prefixed with
+   #page-home, so no other page is affected.
+   ========================================================================== */
+
+#page-home .hs-grid{
+  --hs-gold:#ffd166;
+  --hs-deep:#0b2924;
+  --hs-radius:24px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(18px,2.6vw,36px);
+  align-items:stretch;
+}
+
+/* ---------- shared card shell ---------- */
+#page-home .hs-card{
+  position:relative;
+  min-width:0;
+  box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--hs-radius);
+  box-shadow:0 30px 70px -36px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+/* ==========================================================================
+   LEFT CARD
+   ========================================================================== */
+#page-home .hs-left{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:var(--hs-deep);
+}
+
+/* top block: title + audience + goal over the palm-tree photo */
+#page-home .hs-left-top{
+  padding:clamp(20px,2.4vw,34px) clamp(18px,2.4vw,34px) clamp(18px,2vw,26px);
+  background:
+    linear-gradient(180deg,rgba(7,28,24,.30),rgba(7,28,24,.86)),
+    url("../assets/hero-bg.webp") center 30% / cover no-repeat;
+}
+#page-home .hs-title-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+#page-home .hs-leaf{
+  flex:none;
+  width:34px;
+  height:34px;
+  color:var(--hs-gold);
+}
+#page-home .hs-leaf svg{ width:100%; height:100%; }
+#root #page-home .hs-title{
+  margin:0;
+  font-family:'Bodoni Moda',serif;
+  font-weight:700;
+  font-size:clamp(1.45rem,2.4vw,2.1rem);
+  line-height:1.15;
+  letter-spacing:0;
+  white-space:normal;
+  color:#fffdf5;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
+}
+
+/* Farmers · Youth · Women */
+#page-home .hs-audience{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0 0;
+  padding:0;
+  list-style:none;
+}
+#page-home .hs-audience li{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px 6px 7px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;
+  background:rgba(7,28,24,.62);
+  color:#fffaf0;
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.02em;
+}
+#page-home .hs-audience-icon{
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:rgba(255,209,102,.18);
+  color:var(--hs-gold);
+}
+#page-home .hs-audience-icon svg{ width:15px; height:15px; }
+
+/* "Our goal" */
+#page-home .hs-goal{
+  margin-top:16px;
+  padding:14px 18px 16px;
+  border-left:5px solid #7ea62b;
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(226,240,190,.96),rgba(205,226,160,.94));
+  box-shadow:0 12px 28px -16px rgba(0,0,0,.6);
+  color:var(--hs-deep);
+}
+#page-home .hs-goal-label{
+  display:block;
+  margin-bottom:4px;
+  color:#4d6b12;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+#page-home .hs-goal p{
+  margin:0;
+  color:var(--hs-deep);
+  font-size:.95rem;
+  font-weight:500;
+  line-height:1.55;
+}
+#page-home .hs-goal strong{ font-weight:700; }
+
+/* big photo — grows to absorb any height difference with the right card */
+#page-home .hs-photo{
+  position:relative;
+  flex:1 1 260px;
+  min-height:260px;
+  margin:0;
+}
+#page-home .hs-photo img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 40%;
+}
+#page-home .hs-photo::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:28%;
+  background:linear-gradient(180deg,transparent,rgba(6,26,22,.85));
+  pointer-events:none;
+}
+
+/* four key points on the dark tractor-field backdrop */
+#page-home .hs-features{
+  margin:0;
+  padding:clamp(4px,.8vw,10px) clamp(18px,2.4vw,34px);
+  list-style:none;
+  display:grid;
+  grid-template-rows:repeat(4,minmax(min-content,1fr));
+  background:
+    linear-gradient(180deg,rgba(6,26,22,.84),rgba(6,26,22,.93)),
+    url("../assets/tractor-field-bg.webp") center / cover no-repeat;
+}
+#page-home .hs-features li{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:14px 0;
+  min-height:110px;
+  box-sizing:border-box;
+}
+#page-home .hs-features li + li{ border-top:1px solid rgba(255,255,255,.12); }
+#page-home .hs-feature-icon{
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border:1px solid rgba(255,209,102,.5);
+  border-radius:50%;
+  background:rgba(255,209,102,.1);
+  color:var(--hs-gold);
+}
+#page-home .hs-feature-icon svg{ width:18px; height:18px; }
+#page-home .hs-features p{
+  margin:0;
+  color:#f3efe2;
+  font-size:.95rem;
+  line-height:1.55;
+}
+#page-home .hs-features strong{ color:var(--hs-gold); font-weight:700; }
+
+/* ==========================================================================
+   RIGHT CARD — NOTE: no overflow:hidden here, the diagram's pop-ups must be
+   free to open outside the card.
+   ========================================================================== */
+#page-home .hs-right{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(14px,2vw,24px);
+  padding:clamp(18px,2.4vw,34px);
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:none;
+}
+#root #page-home .hs-approach-heading{
+  align-self:center;
+  margin:0;
+  padding:clamp(8px,1vw,12px) clamp(18px,2.2vw,28px);
+  border:1px solid rgba(255,209,102,.78);
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,209,102,.2),rgba(8,30,25,.76));
+  box-shadow:0 0 0 3px rgba(255,209,102,.08),inset 0 1px 0 rgba(255,255,255,.18);
+  color:#ffe08a;
+  font-weight:800;
+  letter-spacing:.12em;
+  line-height:1.2;
+  text-align:center;
+  text-shadow:0 1px 6px rgba(0,0,0,.66);
+}
+
+/* The diagram keeps its existing look through the .his-grid class on the
+   wrapper; here we only switch off that class's two-column layout. */
+#root #page-home .hs-right .hs-diagram.his-grid{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  justify-content:center;   /* spare height is split above/below the diagram */
+  margin:0;
+  padding:0;
+}
+#root #page-home .hs-right .hs-diagram .stk{ padding:0 0 6px; }
+#root #page-home .hs-right .hs-diagram .stk > .wrap{ padding:0; }
+#root #page-home .hs-right .hs-diagram .stk-stage{ max-width:640px; }
+@media (min-width:701px){
+  /* keep the outer labels inside the card instead of touching its edge */
+  #root #page-home .hs-right .hs-diagram .stk-stage{ width:90%; }
+}
+#root #page-home .hs-right .hs-diagram .stk-subhead{
+  margin-bottom:clamp(10px,1.6vw,20px);
+}
+
+/* closing statement */
+#page-home .hs-statement{
+  position:relative;
+  z-index:1;
+  margin:0;
+  padding:clamp(16px,2vw,26px) clamp(18px,2.4vw,30px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;
+  background:rgba(8,30,25,.84);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.8);
+  color:#fffdf5;
+  font-size:clamp(1rem,1.45vw,1.28rem);
+  font-weight:500;
+  line-height:1.6;
+  text-wrap:pretty;
+}
+#page-home .hs-statement strong{ color:var(--hs-gold); font-weight:700; }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width:1000px){
+  #page-home .hs-grid{ grid-template-columns:minmax(0,1fr); }
+  #page-home .hs-photo{
+    flex:none;
+    min-height:0;
+    aspect-ratio:16 / 10;
+  }
+}
+@media (max-width:700px){
+  /* phones: nodes animate in from the side, so don't let them widen the page;
+     and leave room for the last label above the text box */
+  #page-home .hs-right{ overflow-x:clip; }
+  #root #page-home .hs-right .hs-diagram .stk-stage{ padding-bottom:36px; }
+  /* The tiles' slide-in animation starts off-screen on phones, so some never
+     trigger and stay invisible. Show them in place instead. */
+  #root #page-home .hs-right .stk-node-motion{
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
+@media (max-width:640px){
+  #page-home .hs-grid{ --hs-radius:18px; }
+  #page-home .hs-audience li{ font-size:.78rem; }
+  #page-home .hs-goal p,
+  #page-home .hs-features p{ font-size:.92rem; }
+}
+
+@media (min-width:1001px){
+  #page-home .hs-features{ flex:1 1 auto; }
+  #page-home .hs-features li{ align-items:center; }
+}
+
+#root #page-home .home-scope .project-scope-heading{
+  font-size:var(--pm-h2) !important;
+}
+
+#root #page-home .avc-about-full .avc-intro-body p,
+#root #page-home .hs-goal p,
+#root #page-home .hs-features p,
+#root #page-home .hs-statement{
+  text-align:justify;
+  text-align-last:left;
+  text-justify:inter-word;
+  word-spacing:normal;
 }

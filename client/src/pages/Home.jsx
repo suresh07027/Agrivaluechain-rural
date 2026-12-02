@@ -96,6 +96,14 @@ function renderBold(text) {
   return text.split("**").map((chunk, i) => (i % 2 === 1 ? <strong key={i}>{chunk}</strong> : chunk));
 }
 
+const integratorStatement = (
+  <>
+    We work across the entire agricultural value chain — from post-harvest management and processing to
+    cold-chain logistics, market access and finance — to create efficient, sustainable and commercially
+    viable value chains.
+  </>
+);
+
 function OptionCard({ option, photo }) {
   const cardRef = useTilt(5);
   const hasPhoto = Boolean(photo);
@@ -133,6 +141,7 @@ export default function Home() {
     <div className="page active" id="page-home">
       <div className="home-intro-stakeholders">
         <div className="his-head">
+          <h1 className="avc-intro-title">Agrivaluechain</h1>
           <p className="his-quote">
             &ldquo;Connecting stakeholders. Strengthening value chains. Creating sustainable impact.&rdquo;
           </p>
@@ -149,11 +158,6 @@ export default function Home() {
               government institutions, financial institutions, logistics providers and technology partners —
               to develop sustainable, efficient and commercially viable value chains.
             </p>
-            <p>
-              We work across the entire agricultural value chain — from post-harvest management and processing
-              to cold-chain logistics, market access and finance — to create efficient, sustainable and
-              commercially viable value chains.
-            </p>
             <div className="avc-intro-divider" aria-hidden="true">
               <span />
               <svg viewBox="0 0 32 32" fill="none">
@@ -165,59 +169,51 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="his-grid his-rural-grid">
-          <div className="hero-intro-wrap" id="intro">
-            <div className="hero-bg"></div>
-            <section className="hero">
-              <div className="wrap showcase-wrap">
-                <div className="showcase-top">
-                  <div className="showcase-title-group">
-                    <div className="showcase-eyebrow-row">
-                      <span className="showcase-leaf">{icons.sprout}</span>
-                      <h1 className="showcase-heading">{heroShowcase.titleLine}</h1>
-                    </div>
-                  </div>
-
-                  <div className="audience-badge">
-                    {heroShowcase.audiences.map((label) => (
-                      <div className="audience-item" key={label}>
-                        <span>{icons[audienceIcon[label]]}</span>
-                        <span>{label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="showcase-goal">
-                  <div className="feature-icon">{icons[heroShowcase.features[heroShowcase.features.length - 1].icon]}</div>
-                  <div className="feature-text">
-                    <span className="goal-label">Our goal</span>
-                    {renderBold(heroShowcase.features[heroShowcase.features.length - 1].text)}
-                  </div>
-                </div>
-
-                <div className="showcase-body">
-                  <div className="feature-panel">
-                    {heroShowcase.features.slice(0, 4).map((f, i) => (
-                      <div className="feature-row" key={i}>
-                        <div className="feature-icon">{icons[f.icon]}</div>
-                        <div className="feature-text">
-                          {renderBold(f.text)}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+        <div className="hs-grid">
+          {/* ============ LEFT — rural livelihood story ============ */}
+          <div className="hs-card hs-left" id="intro">
+            <div className="hs-left-top">
+              <div className="hs-title-row">
+                <span className="hs-leaf">{icons.sprout}</span>
+                <h2 className="hs-title">{heroShowcase.titleLine}</h2>
               </div>
-            </section>
-          </div>
-          <div className="rural-stakeholder-column">
-            <Stakeholders embedded />
-            <div className="hero-showcase-image">
-              <div className="feature-photo">
-                <img src={showcasePhotos[heroShowcase.photo]} alt={heroShowcase.photoAlt} />
+
+              <ul className="hs-audience" aria-label="Who we work with">
+                {heroShowcase.audiences.map((label) => (
+                  <li key={label}>
+                    <span className="hs-audience-icon">{icons[audienceIcon[label]]}</span>
+                    {label}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="hs-goal">
+                <span className="hs-goal-label">Our goal</span>
+                <p>{renderBold(heroShowcase.features[heroShowcase.features.length - 1].text)}</p>
               </div>
             </div>
+
+            <figure className="hs-photo">
+              <img src={showcasePhotos[heroShowcase.photo]} alt={heroShowcase.photoAlt} />
+            </figure>
+
+            <ul className="hs-features">
+              {heroShowcase.features.slice(0, 4).map((f, i) => (
+                <li key={i}>
+                  <span className="hs-feature-icon">{icons[f.icon]}</span>
+                  <p>{renderBold(f.text)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* ============ RIGHT — integrators diagram ============ */}
+          <div className="hs-card hs-right">
+            <h2 className="hs-approach-heading">AVC Approach</h2>
+            <div className="hs-diagram his-grid">
+              <Stakeholders embedded />
+            </div>
+            <p className="hs-statement">{integratorStatement}</p>
           </div>
         </div>
       </div>
