@@ -1532,7 +1532,7 @@ html body #root #page-home .his-grid .avc-intro-divider span{
   min-height:110px;
   box-sizing:border-box;
 }
-#page-home .hs-features li + li{ border-top:1px solid rgba(255,255,255,.12); }
+#page-home .hs-features li + li{ border-top:0; }
 #page-home .hs-feature-icon{
   flex:none;
   display:grid;
