@@ -93,7 +93,7 @@ export const options = [
         teaser: "Bankable and investor-ready DPRs for pack houses, cold chain, ripening units, and value-addition plants.",
         quote: null,
         blocks: [
-          { label: "Our focus on", text: " Guiding Agri-business companies planning integrated cold chain or pack house networks; entrepreneurs seeking loans for ripening chambers, cold rooms, or mobile pre-cooling units." },
+          { label: "Our focus on", text: " Guiding Agri-business companies planning integrated cold chain or pack house networks; cold rooms, or mobile pre-cooling units." },
           { label: "What we deliver", text: "Investor/bankable-ready Detailed Project Reports with robust techno-economic analysis: CAPEX/OPEX, revenue model. Product/process flow, capacity planning and standard operating procedures for post-harvest operations (grading, packing, pre-cooling, storage, etc.)." },
           { label: "Whom we work", list: ["Exporters", "Importers", "Super markets", "Agri entrepreneur"] }
         ]
@@ -329,8 +329,8 @@ export const options = [
       image: packhouseFlowDiagram,
       imageAlt: "Six-stage flow of farm-level post-harvest infrastructure: collection centres, pack houses, sorting and grading, packaging, pre-cooling, and storage and transport",
     },
-    capacityTitle: "Our solutions",
-    capacityHeading: "A. Packhouse Infrastructure & Model Capacities for Small, Medium and Large Scale Farmers Groups",
+    capacityTitle: "Our Solutions",
+    capacityHeading: "A. Packhouse infrastructure and model capacities for small, medium and large farmer groups",
     capacityIntro: "A solar-supported pack house can reduce post-harvest losses and enhance value addition for fruits, vegetables, greens, spices, and millets. Key components include receiving, sorting, grading, and washing units; a pre-cool room and cold room powered by solar-assisted refrigeration; and value-addition units such as a solar dryer and a solar thresher.",
 
     capacityTiers: [

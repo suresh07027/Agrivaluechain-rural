@@ -963,14 +963,22 @@
    paragraph + image row. Paragraph and image keep their look, just move down a row. */
 #root #page-option3 .section-capacity .wrap{
   grid-template-rows:auto auto auto auto;
+  row-gap:8px;
 }
 #root #page-option3 .section-capacity .wrap > .capacity-subheading{
   grid-column:1 / -1;
   grid-row:2;
   margin:0 !important;
+  padding:0 0 4px !important;
 }
 #root #page-option3 .section-capacity .wrap > .capacity-intro{ grid-row:3; }
 #root #page-option3 .section-capacity > .wrap::after{ grid-row:3; }
+#root #page-option3 .section-capacity .wrap > h2{
+  top:0 !important;
+  margin:0 0 4px !important;
+  text-align:left;
+  text-align-last:left;
+}
 
 @media (max-width:900px){
   #root #page-option3 .section-capacity .wrap{
