@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { heroShowcase, options, contact } from "../data/content";
 import { CtaStrip } from "../components/Footer";
 import Stakeholders from "../components/Stakeholders";
-import ProjectScope from "../components/scope/ProjectScope";
 import AvcImpact from "../components/impact/AvcImpact";
 import useReveal from "../hooks/useReveal";
 import useTilt from "../hooks/useTilt";
@@ -84,10 +83,22 @@ const icons = {
       <circle cx="12" cy="7.5" r="3" />
       <path d="M12 10.5v5.5M9 13.5h6M9.5 20l2.5-4 2.5 4" />
     </svg>
+  ),
+  empowerment: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 21V10" />
+      <path d="M12 14c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7Z" />
+      <path d="M12 11c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z" />
+    </svg>
   )
 };
 
-const audienceIcon = { Farmers: "farmer", Youth: "youth", Women: "women" };
+const audienceIcon = {
+  Farmers: "farmer",
+  Youth: "youth",
+  Women: "women",
+  Empowerment: "empowerment"
+};
 
 const optionDisplayOrder = ["option1", "option3", "option2", "option4"];
 
@@ -95,14 +106,6 @@ const optionDisplayOrder = ["option1", "option3", "option2", "option4"];
 function renderBold(text) {
   return text.split("**").map((chunk, i) => (i % 2 === 1 ? <strong key={i}>{chunk}</strong> : chunk));
 }
-
-const integratorStatement = (
-  <>
-    We work across the entire agricultural value chain — from post-harvest management and processing to
-    cold-chain logistics, market access and finance — to create efficient, sustainable and commercially
-    viable value chains.
-  </>
-);
 
 function OptionCard({ option, photo }) {
   const cardRef = useTilt(5);
@@ -141,33 +144,10 @@ export default function Home() {
     <div className="page active" id="page-home">
       <div className="home-intro-stakeholders">
         <div className="his-head">
-          <h1 className="avc-intro-title">Agrivaluechain</h1>
           <p className="his-quote">
-            &ldquo;Connecting stakeholders. Strengthening value chains. Creating sustainable impact.&rdquo;
+            &ldquo;Integrating stakeholders. Strengthening value chains. Creating sustainable impact.&rdquo;
           </p>
         </div>
-
-        <section className="avc-intro avc-about-full" id="agrivaluechain-intro">
-          <div className="avc-intro-body">
-            <div className="avc-intro-kicker">
-              <span>About Us</span>
-            </div>
-            <p>
-              Agri Value Chain Services takes a holistic, end-to-end approach to agricultural value chains. As <strong>Agrivaluechain Integrators</strong>,
-              we work collaboratively with farmers, traders, processors, retailers, supermarkets,
-              government institutions, financial institutions, logistics providers and technology partners —
-              to develop sustainable, efficient and commercially viable value chains.
-            </p>
-            <div className="avc-intro-divider" aria-hidden="true">
-              <span />
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M26.5 5.5C15 5.5 7 9.5 7 18.5c0 4 2.8 7 6.8 7 8.7 0 12.7-8.5 12.7-20Z" />
-                <path d="M5 27c4.5-7 9.5-11.5 17-16" />
-              </svg>
-              <span />
-            </div>
-          </div>
-        </section>
 
         <div className="hs-grid">
           {/* ============ LEFT — rural livelihood story ============ */}
@@ -178,50 +158,37 @@ export default function Home() {
                 <h2 className="hs-title">{heroShowcase.titleLine}</h2>
               </div>
 
+              <div className="hs-goal">
+                <span className="hs-goal-label">Mission Goal</span>
+                <p>{renderBold(heroShowcase.features[heroShowcase.features.length - 1].text)}</p>
+              </div>
+
               <ul className="hs-audience" aria-label="Who we work with">
-                {heroShowcase.audiences.map((label) => (
+                {[...heroShowcase.audiences, "Empowerment"].map((label) => (
                   <li key={label}>
-                    <span className="hs-audience-icon">{icons[audienceIcon[label]]}</span>
+                    <span className={`hs-audience-icon${label === "Empowerment" ? " hs-empowerment-icon" : ""}`}>
+                      {icons[audienceIcon[label]]}
+                    </span>
                     {label}
                   </li>
                 ))}
               </ul>
-
-              <div className="hs-goal">
-                <span className="hs-goal-label">Our goal</span>
-                <p>{renderBold(heroShowcase.features[heroShowcase.features.length - 1].text)}</p>
-              </div>
             </div>
 
             <figure className="hs-photo">
               <img src={showcasePhotos[heroShowcase.photo]} alt={heroShowcase.photoAlt} />
             </figure>
-
-            <ul className="hs-features">
-              {heroShowcase.features.slice(0, 4).map((f, i) => (
-                <li key={i}>
-                  <span className="hs-feature-icon">{icons[f.icon]}</span>
-                  <p>{renderBold(f.text)}</p>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* ============ RIGHT — integrators diagram ============ */}
-          <div className="hs-card hs-right">
-            <h2 className="hs-approach-heading">AVC Approach</h2>
-            <div className="hs-diagram his-grid">
-              <Stakeholders embedded />
-            </div>
-            <p className="hs-statement">{integratorStatement}</p>
-          </div>
         </div>
       </div>
+
+      <AvcImpact />
 
       <section className="options">
         <div className="wrap">
           <div className="options-head">
-            <h2>Rural livelihood development </h2>
+            <h2>Rural livelihood development - Our area of work:</h2>
             <p>Select an area to see what we offer, who we serve, and the projects we've delivered.</p>
           </div>
           <div className="option-stack">
@@ -234,11 +201,10 @@ export default function Home() {
         </div>
       </section>
 
-      <AvcImpact />
-
       <section className="home-scope" id="project-scope">
         <div className="wrap">
-          <ProjectScope />
+          <h2 className="hs-approach-heading">AVC Approach</h2>
+          <Stakeholders />
         </div>
       </section>
 

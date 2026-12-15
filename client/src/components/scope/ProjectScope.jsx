@@ -136,7 +136,7 @@ export default function ProjectScope() {
     <div className="project-scope ps-journey" data-stage={active + 1}>
       <p className="ps-eyebrow">From site to shelf</p>
       <h2 className="project-scope-heading" id="project-scope-heading">
-        AVC Deliverables
+        AVC Approach
       </h2>
 
       <div className="ps-track" role="tablist" aria-labelledby="project-scope-heading" aria-orientation="horizontal">

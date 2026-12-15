@@ -26,7 +26,8 @@
 }
 #page-home::before{
   z-index:-2;
-  background:url("../assets/Home.webp") center top / cover no-repeat fixed;
+  background:url("../assets/Home.webp") center top / cover no-repeat;
+  background-attachment:scroll;
   filter:brightness(.5) saturate(.8) contrast(1.05);
 }
 #page-home::after{
@@ -889,6 +890,20 @@ button.stk-node-caption{ background:none; border:0; padding:0; cursor:pointer; f
   gap:11px;
   font-size:clamp(.88rem,1.15vw,1.05rem);
 }
+.brand-copy{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+  font-family:'DM Sans', sans-serif;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.brand-copy strong,
+.brand-copy span{
+  font-weight:700;
+}
 .home-header .brand-mark-frame{
   position:relative;
   display:grid;
@@ -949,9 +964,10 @@ button.stk-node-caption{ background:none; border:0; padding:0; cursor:pointer; f
 }
 @media (max-width:520px){
   .home-header .brand{
-    gap:0;
-    font-size:0;
+    gap:6px;
+    font-size:.55rem;
   }
+  .brand-copy{font-size:.55rem;}
   .home-header .brand-mark-frame{
     width:54px;
     height:43px;

@@ -13,7 +13,10 @@ export default function Header({ children }) {
             <span className="brand-mark-frame">
               <img className="mark" src={logo} alt="Agrivaluechain logo" />
             </span>
-            Agrivaluechain
+            <span className="brand-copy">
+              <strong>Agrivaluechain</strong>
+              <span>for Sustainable Livelihood Development</span>
+            </span>
           </Link>
         </div>
         <nav className="navlinks">
