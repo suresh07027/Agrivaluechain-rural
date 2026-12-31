@@ -173,14 +173,17 @@ function PackhouseModels({ models }) {
             </div>
           </div>
 
-          <ul className="ph-list">
-            {m.components.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
+          <div className="ph-components">
+            <h5>Components</h5>
+            <ul className="ph-list">
+              {m.components.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
 
           <dl className="ph-capacity">
-            <dt>Handling capacity</dt>
+            <dt>Packhouse handling capacity</dt>
             <dd>{m.capacity}</dd>
           </dl>
 
@@ -271,7 +274,7 @@ export default function ServicePage() {
 
       {option.mouText && (
         <section className={`section section-mou${isCollaborative ? " collaborative-mou" : ""}`}>
-          {isCollaborative ? <div className="collaborative-mou-banner"><div className="wrap collaborative-mou-wrap"><div className="collaborative-mou-card"><div className="collaborative-mou-badge">DOC</div><div className="collaborative-mou-divider" /><div><span className="collaborative-mou-kicker">Partnership milestone</span><h3>Memorandum of Understanding</h3><div className="collaborative-mou-rule" /><p><strong>Agri Value Chain has signed a Memorandum of Understanding</strong> with Tamil Nadu Agricultural University, Coimbatore, to strengthen training and development programs.</p></div></div>{option.image && <div className="collaborative-mou-photo"><img src={option.image} alt="Collaborative agricultural research" /></div>}</div></div> : <div className="wrap"><div className="mou-box"><h3>Memorandum of Understanding</h3><p>{option.mouText}</p></div></div>}
+          {isCollaborative ? <div className="collaborative-mou-banner"><div className="wrap collaborative-mou-wrap"><div className="collaborative-mou-card"><div className="collaborative-mou-badge">2024</div><div className="collaborative-mou-divider" /><div><span className="collaborative-mou-kicker">Partnership milestone</span><h3>Memorandum of Understanding</h3><div className="collaborative-mou-rule" /><p>{option.mouText}</p></div></div>{option.image && <div className="collaborative-mou-photo"><img src={option.image} alt="Collaborative agricultural research" /></div>}</div></div> : <div className="wrap"><div className="mou-box"><h3>Memorandum of Understanding</h3><p>{option.mouText}</p></div></div>}
         </section>
       )}
 

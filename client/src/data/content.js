@@ -90,11 +90,11 @@ export const options = [
         num: "02",
         name: "Private Companies",
         accent: "steel",
-        teaser: "Bankable and investor-ready DPRs for pack houses, cold chain, ripening units, and value-addition plants.",
+        teaser: "Technical support for value chain design, post-harvest infrastructure planning, budgeting, DPR preparation and government schemes.",
         quote: null,
         blocks: [
-          { label: "Our focus on", text: " Guiding Agri-business companies planning integrated cold chain or pack house networks; cold rooms, or mobile pre-cooling units." },
-          { label: "What we deliver", text: "Investor/bankable-ready Detailed Project Reports with robust techno-economic analysis: CAPEX/OPEX, revenue model. Product/process flow, capacity planning and standard operating procedures for post-harvest operations (grading, packing, pre-cooling, storage, etc.)." },
+          { label: "Our focus on", text: "Value Chain Design, Analysis and Interventions required for post-harvest management." },
+          { label: "What we deliver", text: "Post-harvest infrastructure planning, budgeting, Detailed Project Report (DPR) preparation, and advice on Government schemes." },
           { label: "Whom we work", list: ["Exporters", "Importers", "Super markets", "Agri entrepreneur"] }
         ]
       }
@@ -108,9 +108,9 @@ export const options = [
         relatedProjectNums: ["01"]
       },
       "private-companies": {
-        heroTitle: "Detailed Project Report preparation for agri-business investment",
+        heroTitle: "Technical Support in Post-harvest Management",
         heroSub:
-          "We prepare investor- and bankable ready project reports for pack houses, cold storage, ripening units, and integrated hubs — with process flows, capacity planning, and CAPEX/OPEX models that stand up to financing and internal approval.",
+          "We support private companies with value chain design and analysis, required interventions, post-harvest infrastructure planning, budgeting, DPR preparation, and advice on Government schemes.",
         photo: "companies",
         relatedProjectNums: ["06", "05"]
       }
@@ -310,7 +310,7 @@ export const options = [
       "Developing innovative quality measurement systems to study and improve the shelf life of produce"
     ],
     mouText:
-      "Agri Value Chain has signed a Memorandum of Understanding with Tamil Nadu Agricultural University, Coimbatore, to strengthen training and development programs."
+      "In 2024, Agri Value Chain signed a Memorandum of Understanding with Tamil Nadu Agricultural University, Coimbatore, to strengthen training and development programs."
   },
   {
     id: "option3",
@@ -338,7 +338,7 @@ export const options = [
         name: "Mini packhouse",
         audience: "Small farmers",
         sqft: "2,000",
-        components: ["3 MT pre-cooling / cold room", "Sorting and grading area", "Manual packing"],
+        components: ["3 MT pre-cooling / cold room", "Sorting and grading area", "Manual packing tables"],
         capacity: "3–5 tonnes/day",
         crops: ["Tomatoes", "Vegetables", "Greens"]
       },
@@ -351,10 +351,10 @@ export const options = [
         crops: ["Carrots", "Beans", "Bananas"]
       },
       {
-        name: "Max packhouse",
+        name: "Maxi packhouse",
         audience: "Large farmer groups / exports",
         sqft: "10,000",
-        components: ["3–5 MT pre-cooling and 2 × 5 MT cold room", "Sorting and grading hall", "Receiving and delivery area", "Semi-automated packing machine"],
+        components: ["5 MT pre-cooling room", "2 nos. × 15 MT cold rooms", "Sorting and grading hall", "Export packing", "PhytoSanitary requirements", "Export protocols"],
         capacity: "10–15 tonnes/day",
         crops: ["Mangoes", "Grapes", "Pomegranates"]
       }

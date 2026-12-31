@@ -1783,7 +1783,17 @@ html body #root #page-home .his-grid .avc-intro-divider span{
 .ph-area { font-size: 2rem; font-weight: 700; color: var(--wheat, #ffd166); }
 .ph-area span { font-size: 0.85rem; font-weight: 500; }
 
-.ph-list { margin: 0; padding: 18px 20px 18px 38px; list-style: disc; }
+.ph-components { padding: 18px 20px 10px; }
+.ph-components h5 {
+  margin: 0 0 8px;
+  font-family: var(--pm-body) !important;
+  font-size: 0.85rem !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4b625c;
+}
+.ph-list { margin: 0; padding: 0 0 0 18px; list-style: disc; }
 .ph-list li { margin-bottom: 8px; font-size: 0.95rem; line-height: 1.45; }
 .ph-list li::marker { color: var(--forest, #0f766e); }
 
