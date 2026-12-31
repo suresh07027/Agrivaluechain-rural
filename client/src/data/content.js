@@ -354,7 +354,7 @@ export const options = [
         name: "Maxi packhouse",
         audience: "Large farmer groups / exports",
         sqft: "10,000",
-        components: ["5 MT pre-cooling room", "2 nos. × 15 MT cold rooms", "Sorting and grading hall", "Export packing", "PhytoSanitary requirements", "Export protocols"],
+        components: ["5 MT pre-cooling room", "2 nos. of 15 MT cold rooms", "Sorting and grading hall", "Export packing", "PhytoSanitary requirements", "Export protocols"],
         capacity: "10–15 tonnes/day",
         crops: ["Mangoes", "Grapes", "Pomegranates"]
       }
