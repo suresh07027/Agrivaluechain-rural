@@ -329,25 +329,34 @@ export const options = [
       image: packhouseFlowDiagram,
       imageAlt: "Six-stage flow of farm-level post-harvest infrastructure: collection centres, pack houses, sorting and grading, packaging, pre-cooling, and storage and transport",
     },
-    capacityTitle: "Our Solutions",
+    capacityTitle: "Our infrastructure solutions for all farmers group",
     capacityHeading: "A. Packhouse infrastructure and model capacities for small, medium and large farmer groups",
     capacityIntro: "A solar-supported pack house can reduce post-harvest losses and enhance value addition for fruits, vegetables, greens, spices, and millets. Key components include receiving, sorting, grading, and washing units; a pre-cool room and cold room powered by solar-assisted refrigeration; and value-addition units such as a solar dryer and a solar thresher.",
 
     capacityTiers: [
       {
-        label: "Small farmers",
+        name: "Mini packhouse",
+        audience: "Small farmers",
         sqft: "2,000",
-        details: ["3 MT pre-cooling or cold room", "Sorting and grading area"]
+        components: ["3 MT pre-cooling / cold room", "Sorting and grading area", "Manual packing"],
+        capacity: "3–5 tonnes/day",
+        crops: ["Tomatoes", "Vegetables", "Greens"]
       },
       {
+        name: "Midi packhouse",
+        audience: "Small and medium farmers",
         sqft: "5,000",
-        label: "Small and Medium farmers",
-        details: ["2–3 MT (pre-cooling) and 10 MT (cold room)", "Sorting and grading area", "Ripening rooms (if required)"]
+        components: ["3 MT pre-cooling and 15 MT cold room", "Sorting and grading area", "Semi-automated packing machine", "Ripening rooms (if required)"],
+        capacity: "8–10 tonnes/day",
+        crops: ["Carrots", "Beans", "Bananas"]
       },
       {
+        name: "Max packhouse",
+        audience: "Large farmer groups / exports",
         sqft: "10,000",
-        label: "Large farmers groups",
-        details: ["3 MT (pre-cooling) and 20 MT (cold room)", "Sorting and grading hall", "Receiving and delivery area"]
+        components: ["3–5 MT pre-cooling and 2 × 5 MT cold room", "Sorting and grading hall", "Receiving and delivery area", "Semi-automated packing machine"],
+        capacity: "10–15 tonnes/day",
+        crops: ["Mangoes", "Grapes", "Pomegranates"]
       }
     ],
     sustainableTechTitle: "B. Adopting sustainable technologies in Post-Harvestment Management",

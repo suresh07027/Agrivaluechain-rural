@@ -101,20 +101,6 @@ function LinkingProcessIcon({ index }) {
   );
 }
 
-function LinkingCapacityIcon({ index }) {
-  const icons = [
-    <><path d="M4 10h16v10H4z" /><path d="M7 10V7h4v3m2 0V7h4v3M8 14h2m4 0h2M8 17h2m4 0h2" /><path d="M12 3v4m-2-2 2-2 2 2" /></>,
-    <><path d="M12 3v18M5.6 6.4l12.8 11.2M18.4 6.4 5.6 17.6M5 12h14" /><path d="M17 4.5v4" /><path d="M15.5 6.5h3" /></>,
-    <><path d="m3 10 9-6 9 6v10H3V10Z" /><path d="M7 20v-6h10v6M3 10h18" /><path d="M7 11h10" /></>,
-  ];
-
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {icons[index]}
-    </svg>
-  );
-}
-
 function CollaborativeOfferIcon({ index }) {
   const icons = [
     <><path d="M4 20h16M6 20V9l6-4 6 4v11M9 12h6M9 16h6" /></>,
@@ -158,6 +144,58 @@ function toRomanNumeral(value) {
   });
 
   return result;
+}
+
+const packhousePhotos = [smallFarmersGroupImage, smallAndMediumFarmersImage, largerFarmersGroupImage];
+
+// Crop photos are optional: a missing file shows the crop name only.
+const cropFiles = import.meta.glob("../assets/Linking-farmers/crops/*.webp", {
+  eager: true,
+  import: "default",
+});
+const cropImage = (name) =>
+  cropFiles[`../assets/Linking-farmers/crops/${name.toLowerCase()}.webp`];
+
+function PackhouseModels({ models }) {
+  return (
+    <div className="ph-grid">
+      {models.map((m, i) => (
+        <article className="ph-card" key={m.name}>
+          <div className="ph-photo">
+            <img src={packhousePhotos[i]} alt="" loading="lazy" />
+          </div>
+
+          <div className="ph-head">
+            <h4>{m.name}</h4>
+            <p>{m.audience}</p>
+            <div className="ph-area">
+              {m.sqft} <span>sq.ft</span>
+            </div>
+          </div>
+
+          <ul className="ph-list">
+            {m.components.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+
+          <dl className="ph-capacity">
+            <dt>Handling capacity</dt>
+            <dd>{m.capacity}</dd>
+          </dl>
+
+          <ul className="ph-crops" aria-label="Suitable produce">
+            {m.crops.map((crop) => (
+              <li key={crop}>
+                {cropImage(crop) && <img src={cropImage(crop)} alt="" loading="lazy" />}
+                <span>{crop}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  );
 }
 
 export default function ServicePage() {
@@ -404,7 +442,7 @@ export default function ServicePage() {
 
                       <article className="linking-field-card linking-solution-card">
                         <header className="linking-card-head">
-                          <span className="linking-card-label">Our Approach</span>
+                          <span className="linking-card-label">Our holistic approach in adopting scientific process and integrating sustainable technology</span>
                         </header>
                         <figure className="linking-solution-figure">
                           <img
@@ -440,39 +478,7 @@ export default function ServicePage() {
                 )}
                 {option.capacityIntro && <p className="capacity-intro">{option.capacityIntro}</p>}
                 {isLinking && <p className="capacity-image-caption">Model Packhouse Infrastructure</p>}
-                <div className="capacity-grid">
-                  {option.capacityTiers.map((tier, i) => (
-                    <div className="capacity-card" key={i}>
-                      {isLinking && i === 0 && (
-                        <img className="capacity-hover-image" src={smallFarmersGroupImage} alt="Tractor spraying crops across a small farmers group field" />
-                      )}
-                      {isLinking && i === 1 && (
-                        <img className="capacity-hover-image" src={smallAndMediumFarmersImage} alt="Small and medium farmers working in a field" />
-                      )}
-                      {isLinking && i === 2 && (
-                        <img className="capacity-hover-image" src={largerFarmersGroupImage} alt="Tractor spraying crops in a large farmers group field" />
-                      )}
-                      <div className="capacity-label">{tier.label}</div>
-                      <div className="capacity-card-top">
-                        <span className="capacity-icon">
-                          <LinkingCapacityIcon index={i} />
-                        </span>
-                        <div className="capacity-sqft">
-                          {tier.sqft}
-                          <span>sq.ft</span>
-                        </div>
-                      </div>
-                      <div className="capacity-divider" />
-                      {tier.details.map((detail) => (
-                        <div className="capacity-detail-row" key={detail}>
-                          <span className="capacity-detail-icon" aria-hidden="true">&#10022;</span>
-                          <div className="capacity-detail">{detail}</div>
-                        </div>
-                      ))}
-                      <span className="capacity-leaf" aria-hidden="true">&#10087;</span>
-                    </div>
-                  ))}
-                </div>
+                <PackhouseModels models={option.capacityTiers} />
                 {option.capacityNote && (
                   <div className="capacity-note-row">
                     <span className="capacity-note-icon" aria-hidden="true">&#10022;</span>

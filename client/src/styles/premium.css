@@ -1754,3 +1754,68 @@ html body #root #page-home .his-grid .avc-intro-divider span{
   text-justify:inter-word;
   word-spacing:normal;
 }
+
+/* Linking farmers: packhouse models */
+.ph-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  column-gap: 24px;
+  margin-top: 24px;
+  text-align: left;
+}
+.ph-card {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid; /* keeps rows aligned across cards */
+  row-gap: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d5e3dc;
+  border-radius: 14px;
+}
+.ph-photo { aspect-ratio: 16 / 9; overflow: hidden; }
+.ph-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); }
+
+.ph-head { padding: 18px 20px; background: var(--forest-deep, #0b2924); color: #fff; }
+.ph-head h4 { margin: 0; font-size: 1.2rem; color: #fff; }
+.ph-head p { margin: 4px 0 12px; font-size: 0.9rem; color: #d5e3dc; }
+.ph-area { font-size: 2rem; font-weight: 700; color: var(--wheat, #ffd166); }
+.ph-area span { font-size: 0.85rem; font-weight: 500; }
+
+.ph-list { margin: 0; padding: 18px 20px 18px 38px; list-style: disc; }
+.ph-list li { margin-bottom: 8px; font-size: 0.95rem; line-height: 1.45; }
+.ph-list li::marker { color: var(--forest, #0f766e); }
+
+.ph-capacity { margin: 0 20px; padding: 14px 0; border-block: 1px solid #d5e3dc; }
+.ph-capacity dt { font-size: 0.85rem; color: #4b625c; }
+.ph-capacity dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 700; color: var(--forest, #0f766e); }
+
+.ph-crops {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 0;
+  padding: 18px 12px;
+  list-style: none;
+}
+.ph-crops li { flex: 1; text-align: center; font-size: 0.85rem; }
+.ph-crops img {
+  display: block;
+  width: 100%;
+  max-width: 82px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 auto 6px;
+}
+
+@media (max-width: 900px) {
+  .ph-grid {
+    grid-template-columns: minmax(0, 440px);
+    grid-template-rows: none;
+    justify-content: center;
+    row-gap: 24px;
+  }
+  .ph-card { grid-row: auto; grid-template-rows: none; }
+}
